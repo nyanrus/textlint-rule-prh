@@ -20,4 +20,4 @@ jobs:
             - name: Install Dependencies
               run: pnpm i
             - name: Publish package
-              run: pnpm dlx jsr publish
+              run: pnpm dlx jsr publish --allow-slow-types
