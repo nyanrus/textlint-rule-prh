@@ -2,9 +2,18 @@ import { assertOptions, createIgnoreNodeTypes, defaultOptions, forEachChange, ge
 import { RuleHelper } from "textlint-rule-helper";
 import { parse } from "@babel/parser";
 import { Engine } from "prh";
+import { TextlintRuleContext, TextlintRuleReporter } from "@textlint/types";
 
-export function createReporter(prhEngineGenerator: (context, options) => Engine) {
-    function reporter(context, userOptions: { rulePaths?: string[]; ruleContents?: string[] } = {}) {
+export function createReporter(
+    prhEngineGenerator: (
+        context: TextlintRuleContext,
+        options: { rulePaths?: string[]; ruleContents?: string[] }
+    ) => Engine
+) {
+    const reporter: TextlintRuleReporter = (
+        context: TextlintRuleContext,
+        userOptions: { rulePaths?: string[]; ruleContents?: string[] } = {}
+    ) => {
         assertOptions(userOptions);
         const options = Object.assign({}, defaultOptions, userOptions);
 
@@ -108,6 +117,6 @@ export function createReporter(prhEngineGenerator: (context, options) => Engine)
                 }
             }
         };
-    }
+    };
     return reporter;
 }

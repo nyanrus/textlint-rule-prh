@@ -1,8 +1,8 @@
-import { TextlintRuleContext } from "@textlint/types";
+import { TextlintRuleContext, TextlintRuleReporter } from "@textlint/types";
 import { createReporter } from "./reporter";
 import { createPrhEngineFromContents, mergePrh } from "./util";
 
-export function createPrhEngineForBrowser(context: TextlintRuleContext, options) {
+function createPrhEngineForBrowser(context: TextlintRuleContext, options) {
     // create prh config
     const ruleContents = options.ruleContents || [];
     // yaml file + yaml contents
@@ -12,7 +12,7 @@ export function createPrhEngineForBrowser(context: TextlintRuleContext, options)
     return prhEngine;
 }
 
-const reporter = createReporter(createPrhEngineForBrowser);
+const reporter: TextlintRuleReporter = createReporter(createPrhEngineForBrowser);
 
 export default {
     linter: reporter,

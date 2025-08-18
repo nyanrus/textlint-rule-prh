@@ -4,7 +4,7 @@ import { fromYAMLFilePath } from "prh";
 import { createPrhEngineFromContents, mergePrh } from "./util";
 import { createReporter } from "./reporter";
 
-import { TextlintRuleContext } from "@textlint/types";
+import { TextlintRuleContext, TextlintRuleReporter } from "@textlint/types";
 
 const homeDirectory = os.homedir();
 
@@ -37,7 +37,7 @@ const getConfigBaseDir = (context: TextlintRuleContext) => {
     return textlintRcFilePath ? path.dirname(textlintRcFilePath) : process.cwd();
 };
 
-export function createPrhEngineForNode(context: TextlintRuleContext, options) {
+function createPrhEngineForNode(context: TextlintRuleContext, options) {
     // .textlintrc directory
     const textlintRCDir = getConfigBaseDir(context);
 
@@ -52,7 +52,7 @@ export function createPrhEngineForNode(context: TextlintRuleContext, options) {
     return prhEngine;
 }
 
-const reporter = createReporter(createPrhEngineForNode);
+const reporter: TextlintRuleReporter = createReporter(createPrhEngineForNode);
 
 export default {
     linter: reporter,
