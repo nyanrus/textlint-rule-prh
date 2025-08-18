@@ -17,5 +17,7 @@ jobs:
               with:
                   node-version: 22
                   cache: pnpm
+            - name: Install Dependencies
+              run: pnpm i
             - name: Publish package
               run: pnpm dlx jsr publish
