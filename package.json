@@ -38,7 +38,7 @@
         "build": "tsdown",
         "watch": "tsdown --watch",
         "prepublish": "npm run --if-present build",
-        "test": "mocha --require textlint-scripts/register \"test/**/*.js\"",
+        "test": "pnpm build && mocha --require textlint-scripts/register \"test/**/*.js\"",
         "format": "prettier --write \"**/*.{js,jsx,ts,tsx,css}\"",
         "prepare": "git config --local core.hooksPath .githooks"
     },
