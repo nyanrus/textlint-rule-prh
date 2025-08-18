@@ -1,0 +1,13 @@
+{
+    "$schema": "https://jsr.io/schema/config-file.v1.json",
+    "name": "@nyanrus/textlint-rule-prh",
+    "version": "0.1.1",
+    "license": "MIT",
+    "exports": {
+        ".": "./src/node.ts",
+        "./browser": "./src/browser.ts"
+    },
+    "publish": {
+        "include": ["jsr.json","LICENSE","README.md","src/**/*.ts"]
+    }
+}
